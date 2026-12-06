@@ -236,11 +236,11 @@ emit_telemetry_schema_code :: proc(
 	fmt.sbprintln(&sb)
 	for f, idx in spec.fields {
 		if f.is_string {
-			fmt.sbprintf(&sb, "\tcols[%d] = build_string_column_from_soa(page.rows.%s, n) or_return; built = %d\n", idx, f.name, idx + 1)
+			fmt.sbprintf(&sb, "\tcols[%d] = build_string_column_from_soa(raw_data(page.rows.%s), n) or_return; built = %d\n", idx, f.name, idx + 1)
 		} else if f.is_enum {
 			fmt.sbprintf(
 				&sb,
-				"\tcols[%d] = build_primitive_column_from_soa(%s, %s, cast([^]%s)page.rows.%s, n) or_return; built = %d\n",
+				"\tcols[%d] = build_primitive_column_from_soa(%s, %s, cast([^]%s)raw_data(page.rows.%s), n) or_return; built = %d\n",
 				idx,
 				f.primitive_type,
 				f.arrow_type_lit,
@@ -251,7 +251,7 @@ emit_telemetry_schema_code :: proc(
 		} else {
 			fmt.sbprintf(
 				&sb,
-				"\tcols[%d] = build_primitive_column_from_soa(%s, %s, page.rows.%s, n) or_return; built = %d\n",
+				"\tcols[%d] = build_primitive_column_from_soa(%s, %s, raw_data(page.rows.%s), n) or_return; built = %d\n",
 				idx,
 				f.primitive_type,
 				f.arrow_type_lit,
