@@ -63,17 +63,17 @@ build_arrow_batch :: proc(schema: ^oa.Schema, page: ^Staging_Page) -> (batch: oa
 		}
 	}
 
-	cols[0] = build_primitive_column_from_soa(i64, oa.Int64_Type{}, page.rows.timestamp_ns, n) or_return; built = 1
-	cols[1] = build_primitive_column_from_soa(i64, oa.Int64_Type{}, page.rows.duration_ns, n) or_return; built = 2
-	cols[2] = build_primitive_column_from_soa(u64, oa.UInt64_Type{}, page.rows.span_id, n) or_return; built = 3
-	cols[3] = build_primitive_column_from_soa(u64, oa.UInt64_Type{}, page.rows.parent_id, n) or_return; built = 4
-	cols[4] = build_primitive_column_from_soa(u32, oa.UInt32_Type{}, page.rows.thread_id, n) or_return; built = 5
-	cols[5] = build_primitive_column_from_soa(u8, oa.UInt8_Type{}, cast([^]u8)page.rows.kind, n) or_return; built = 6
-	cols[6] = build_primitive_column_from_soa(u8, oa.UInt8_Type{}, cast([^]u8)page.rows.status, n) or_return; built = 7
-	cols[7] = build_string_column_from_soa(page.rows.scope, n) or_return; built = 8
-	cols[8] = build_string_column_from_soa(page.rows.name, n) or_return; built = 9
-	cols[9] = build_primitive_column_from_soa(f64, oa.Float64_Type{}, page.rows.value_f64, n) or_return; built = 10
-	cols[10] = build_primitive_column_from_soa(i64, oa.Int64_Type{}, page.rows.attr_i64, n) or_return; built = 11
+	cols[0] = build_primitive_column_from_soa(i64, oa.Int64_Type{}, raw_data(page.rows.timestamp_ns), n) or_return; built = 1
+	cols[1] = build_primitive_column_from_soa(i64, oa.Int64_Type{}, raw_data(page.rows.duration_ns), n) or_return; built = 2
+	cols[2] = build_primitive_column_from_soa(u64, oa.UInt64_Type{}, raw_data(page.rows.span_id), n) or_return; built = 3
+	cols[3] = build_primitive_column_from_soa(u64, oa.UInt64_Type{}, raw_data(page.rows.parent_id), n) or_return; built = 4
+	cols[4] = build_primitive_column_from_soa(u32, oa.UInt32_Type{}, raw_data(page.rows.thread_id), n) or_return; built = 5
+	cols[5] = build_primitive_column_from_soa(u8, oa.UInt8_Type{}, cast([^]u8)raw_data(page.rows.kind), n) or_return; built = 6
+	cols[6] = build_primitive_column_from_soa(u8, oa.UInt8_Type{}, cast([^]u8)raw_data(page.rows.status), n) or_return; built = 7
+	cols[7] = build_string_column_from_soa(raw_data(page.rows.scope), n) or_return; built = 8
+	cols[8] = build_string_column_from_soa(raw_data(page.rows.name), n) or_return; built = 9
+	cols[9] = build_primitive_column_from_soa(f64, oa.Float64_Type{}, raw_data(page.rows.value_f64), n) or_return; built = 10
+	cols[10] = build_primitive_column_from_soa(i64, oa.Int64_Type{}, raw_data(page.rows.attr_i64), n) or_return; built = 11
 
 	return oa.record_batch_make(schema, cols[:])
 }
